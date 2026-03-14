@@ -74,6 +74,26 @@ class CPU
                 flags.Zero = B == 0;
                 flags.Subtract = false;
                 break;
+            case 0x05:
+                flags.HalfCarry = (B & 0x0F) == 0x00;
+
+                B--;
+                flags.Zero = B == 0;
+                flags.Subtract = true;
+                break;
+            case 0x06:
+                byte n8 = FetchByte();
+                B = n8;
+                break;
+            case 0x07:
+                byte bit7 = (byte)((A >> 7) & 1);
+                byte result = (byte)(((A << 1) | bit7) & 0xFF);
+
+                flags.Zero = false;
+                flags.Subtract = false;
+                flags.HalfCarry = false;
+                flags.Carry = result == 1;
+                break;
             default:
                 Console.WriteLine(String.Format("Unknown opcode {0:X2}", opcode));
                 break;
